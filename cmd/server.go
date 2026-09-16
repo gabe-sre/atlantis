@@ -79,6 +79,7 @@ const (
 	DisableUnlockLabelFlag           = "disable-unlock-label"
 	DiscardApprovalOnPlanFlag        = "discard-approval-on-plan"
 	EmojiReaction                    = "emoji-reaction"
+	EnableAutoplanLabelFlag          = "enable-autoplan-label"
 	EnableDiffMarkdownFormat         = "enable-diff-markdown-format"
 	EnablePolicyChecksFlag           = "enable-policy-checks"
 	EnableRegExpCmdFlag              = "enable-regexp-cmd"
@@ -321,6 +322,10 @@ var stringFlags = map[string]stringFlag{
 	EmojiReaction: {
 		description:  "Emoji Reaction to use to react to comments.",
 		defaultValue: DefaultEmojiReaction,
+	},
+	EnableAutoplanLabelFlag: {
+		description:  "Pull request label to enable atlantis auto planning feature only if autoplan is disabled.",
+		defaultValue: "",
 	},
 	ExecutableName: {
 		description:  "Comment command executable name.",

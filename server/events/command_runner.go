@@ -107,6 +107,7 @@ type DefaultCommandRunner struct {
 	GiteaPullGetter          *gitea.Client
 	// User config option: Disables autoplan when a pull request is opened or updated.
 	DisableAutoplan      bool
+	EnableAutoplanLabel  string
 	DisableAutoplanLabel string
 	EventParser          EventParsing
 	// User config option: Fail and do not run the Atlantis command request if any of the pre workflow hooks error
@@ -196,7 +197,17 @@ func (c *DefaultCommandRunner) RunAutoplanCommand(baseRepo models.Repo, headRepo
 		return
 	}
 	if c.DisableAutoplan {
-		return
+		if len(c.EnableAutoplanLabel) > 0 {
+			labels, err := c.VCSClient.GetPullLabels(ctx.Log, baseRepo, pull)
+			if err != nil {
+				ctx.Log.Err("Unable to get VCS pull/merge request labels: %s. Not running autoplan.", err)
+				return
+			} else if slices.Contains(labels, c.EnableAutoplanLabel) {
+				ctx.Log.Info("Pull/merge request has auto plan label '%s' running autoplan.", c.EnableAutoplanLabel)
+			}
+		} else {
+			return
+		}
 	}
 	if len(c.DisableAutoplanLabel) > 0 {
 		labels, err := c.VCSClient.GetPullLabels(ctx.Log, baseRepo, pull)
